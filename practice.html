@@ -1,0 +1,28 @@
+<h2>Orders List</h2>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Food</th>
+      <th>Name</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    
+    @for(order_detail of order_data; track $index){
+      <tr>
+        <td>{{ order_detail.id }}</td>
+        <td>{{ order_detail.food_name }}</td>
+        <td>{{ order_detail.name }}</td>
+        <td>{{ order_detail.status }} <button class="btn" (click)="changestatus(order_detail.id)">change status</button></td>
+      </tr>
+    }@empty{
+      <tr>
+        <td colspan="4">No orders yet</td>
+      </tr>
+    }
+    
+  </tbody>
+</table>
